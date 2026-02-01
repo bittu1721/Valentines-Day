@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine ❤️</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .box {
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 15px;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #no {
+            background: white;
+            color: black;
+            position: absolute;
+        }
+
+        .message {
+            display: none;
+            font-size: 20px;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box" id="questionBox">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yes" onclick="yesClicked()">Yes 💕</button>
+    <button id="no" onmouseover="moveNo()">No 🙈</button>
+</div>
+
+<div class="box message" id="loveMessage">
+    <h1>Yayyyy ❤️</h1>
+    <p>
+        From the moment you came into my life,<br>
+        everything felt more beautiful 💫<br><br>
+
+        Even on my worst days, thinking about you<br>
+        makes my heart calm 🥺❤️<br><br>
+
+        I may not be perfect,<br>
+        but my love for you is real…<br>
+        today, tomorrow, always 💞<br><br>
+
+        Happy Valentine’s Day, my love 🌹
+    </p>
+</div>
+
+<script>
+    function moveNo() {
+        const noBtn = document.getElementById("no");
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+        document.getElementById("questionBox").style.display = "none";
+        document.getElementById("loveMessage").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
